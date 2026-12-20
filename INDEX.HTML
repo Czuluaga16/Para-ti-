@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ✨</title>
+    <meta name="description" content="Un pequeño detalle hecho especialmente para ti.">
+    <meta property="og:title" content="Para ti ✨">
+    <meta property="og:description" content="Quería hacer esto.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#f7ebe6">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-top: #fdf6f0;
+            --bg-mid: #f7e9e4;
+            --bg-bottom: #f1dcd5;
+            --card: rgba(255, 252, 249, 0.94);
+            --card-border: rgba(185, 78, 90, 0.14);
+            --ink: #3a2d2b;
+            --ink-soft: #6f5b58;
+            --ink-muted: #98817d;
+            --accent: #b94e5a;
+            --accent-hover: #9e3d49;
+            --accent-soft: #f9e8e6;
+            --accent-soft-border: rgba(185, 78, 90, 0.22);
+            --stage-bg: #2b2120;
+            --shadow: 0 24px 60px rgba(92, 52, 48, 0.12), 0 4px 16px rgba(92, 52, 48, 0.06);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100svh;
+            font-family: 'DM Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 12% 14%, rgba(255, 232, 224, 0.9), transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(238, 200, 196, 0.55), transparent 46%),
+                linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 16px 36px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 540px;
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 32px 24px 28px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .header {
+            margin-bottom: 22px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-weight: 500;
+            font-style: italic;
+            font-size: clamp(2rem, 6vw, 2.55rem);
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+            margin: 0 0 8px;
+        }
+
+        .subtitle {
+            margin: 0;
+            font-size: 1rem;
+            line-height: 1.55;
+            color: var(--ink-soft);
+        }
+
+        /* Carousel */
+        .carousel-section {
+            margin: 0 0 24px;
+        }
+
+        .carousel-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px 10px;
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+        }
+
+        .counter {
+            font-weight: 600;
+            color: var(--ink-soft);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.04em;
+        }
+
+        .swipe-hint {
+            font-size: 0.78rem;
+            letter-spacing: 0.02em;
+        }
+
+        .carousel-frame {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--stage-bg);
+            box-shadow: 0 12px 30px rgba(74, 42, 39, 0.16);
+        }
+
+        .carousel-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-x pinch-zoom;
+            cursor: grab;
+        }
+
+        .carousel-track:active {
+            cursor: grabbing;
+        }
+
+        .carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .slide {
+            position: relative;
+            flex: 0 0 100%;
+            width: 100%;
+            height: clamp(340px, 56vh, 490px);
+            scroll-snap-align: center;
+            scroll-snap-stop: always;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-drag: none;
+            background: var(--stage-bg);
+        }
+
+        .slide-bg {
+            position: absolute;
+            inset: -24px;
+            width: calc(100% + 48px);
+            height: calc(100% + 48px);
+            object-fit: cover;
+            filter: blur(22px) brightness(0.62) saturate(1.08);
+            transform: scale(1.08);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .slide-img {
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            pointer-events: none;
+            -webkit-user-drag: none;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 252, 249, 0.55);
+            border-radius: 999px;
+            background: rgba(255, 250, 246, 0.86);
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(32, 18, 17, 0.2);
+            backdrop-filter: blur(6px);
+            transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: #fffaf6;
+            transform: translateY(-50%) scale(1.06);
+        }
+
+        .nav-btn:active:not(:disabled) {
+            transform: translateY(-50%) scale(0.96);
+        }
+
+        .nav-btn:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+
+        .nav-btn.prev {
+            left: 12px;
+        }
+
+        .nav-btn.next {
+            right: 12px;
+        }
+
+        .nav-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .dots {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 14px;
+            padding: 0 8px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            padding: 0;
+            border: none;
+            border-radius: 999px;
+            background: rgba(152, 129, 125, 0.35);
+            cursor: pointer;
+            transition: width 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .dot:hover {
+            background: rgba(185, 78, 90, 0.6);
+        }
+
+        .dot.active {
+            width: 22px;
+            background: var(--accent);
+        }
+
+        .dot:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Closing message and button */
+        .closing-question {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-size: clamp(1.25rem, 4vw, 1.45rem);
+            font-style: italic;
+            font-weight: 500;
+            color: var(--ink);
+            margin: 6px 0 18px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 30px;
+            background-color: var(--accent);
+            color: #fffaf7;
+            border: none;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(185, 78, 90, 0.28);
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(158, 61, 73, 0.32);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        .message-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            margin-top: 0;
+            transition: grid-template-rows 0.42s ease, opacity 0.35s ease, margin-top 0.35s ease;
+        }
+
+        .message-wrapper.open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            margin-top: 22px;
+        }
+
+        .message-inner {
+            overflow: hidden;
+        }
+
+        #mensaje-secreto {
+            padding: 20px 22px;
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-soft-border);
+            border-radius: 18px;
+            color: #7c2d37;
+            font-size: 1rem;
+            line-height: 1.7;
+            transform: translateY(8px);
+            transition: transform 0.42s ease;
+        }
+
+        .message-wrapper.open #mensaje-secreto {
+            transform: translateY(0);
+        }
+
+        #mensaje-secreto p {
+            margin: 0;
+        }
+
+        .footer {
+            margin-top: 22px;
+            font-size: 0.78rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px 12px 26px;
+            }
+
+            .card {
+                padding: 26px 16px 24px;
+                border-radius: 24px;
+            }
+
+            .carousel-frame {
+                border-radius: 16px;
+            }
+
+            .nav-btn {
+                width: 36px;
+                height: 36px;
+            }
+
+            .nav-btn.prev {
+                left: 8px;
+            }
+
+            .nav-btn.next {
+                right: 8px;
+            }
+
+            .swipe-hint {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .carousel-track {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+        <header class="header">
+            <span class="eyebrow">Un detalle</span>
+            <h1>Para ti</h1>
+            <p class="subtitle">Quería hacer esto.</p>
+        </header>
+
+        <section class="carousel-section" aria-label="Galería de fotos">
+            <div class="carousel-meta">
+                <span class="counter" id="photo-counter" aria-live="polite">1 / 18</span>
+                <span class="swipe-hint">Desliza o usa las flechas</span>
+            </div>
+
+            <div class="carousel-frame">
+                <button class="nav-btn prev" id="prev-btn" type="button" aria-label="Foto anterior">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+
+                <div class="carousel-track" id="carousel-track" role="region" aria-roledescription="carrusel" aria-label="Nuestras fotos" tabindex="0"></div>
+
+                <button class="nav-btn next" id="next-btn" type="button" aria-label="Foto siguiente">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="dots" id="carousel-dots" aria-label="Ir a una foto"></div>
+        </section>
+
+        <p class="closing-question">¿Seguimos sumando fotos?</p>
+
+        <button class="btn" id="reveal-btn" type="button" aria-expanded="false" aria-controls="message-wrapper">
+            Toca aquí 💌
+        </button>
+
+        <div class="message-wrapper" id="message-wrapper" aria-hidden="true">
+            <div class="message-inner">
+                <div id="mensaje-secreto">
+                    <p>¡Hola! Quiero que sepas que eres una persona muy especial para mí y me encanta pasar tiempo contigo. ¿Cuándo nos vemos de nuevo? 😊</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">Para ti</footer>
+
+    <script>
+        (function () {
+            const totalPhotos = 18;
+            const track = document.getElementById('carousel-track');
+            const dotsContainer = document.getElementById('carousel-dots');
+            const counter = document.getElementById('photo-counter');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const revealBtn = document.getElementById('reveal-btn');
+            const messageWrapper = document.getElementById('message-wrapper');
+
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let currentIndex = 0;
+            let isProgrammaticScroll = false;
+            let programmaticTimer = null;
+            const dots = [];
+
+            for (let i = 1; i <= totalPhotos; i++) {
+                const src = `foto${i}.jpg`;
+                const loadingMode = i <= 2 ? 'eager' : 'lazy';
+
+                const slide = document.createElement('div');
+                slide.className = 'slide';
+                slide.setAttribute('role', 'group');
+                slide.setAttribute('aria-roledescription', 'diapositiva');
+                slide.setAttribute('aria-label', `${i} de ${totalPhotos}`);
+
+                const bg = document.createElement('img');
+                bg.className = 'slide-bg';
+                bg.src = src;
+                bg.alt = '';
+                bg.setAttribute('aria-hidden', 'true');
+                bg.loading = loadingMode;
+                bg.decoding = 'async';
+
+                const img = document.createElement('img');
+                img.className = 'slide-img';
+                img.src = src;
+                img.alt = `Nosotros ${i}`;
+                img.loading = loadingMode;
+                img.decoding = 'async';
+
+                slide.appendChild(bg);
+                slide.appendChild(img);
+                track.appendChild(slide);
+
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'dot' + (i === 1 ? ' active' : '');
+                dot.setAttribute('aria-label', `Ver foto ${i}`);
+                dot.addEventListener('click', () => goToSlide(i - 1));
+                dotsContainer.appendChild(dot);
+                dots.push(dot);
+            }
+
+            function updateUI(index) {
+                currentIndex = Math.max(0, Math.min(totalPhotos - 1, index));
+                counter.textContent = `${currentIndex + 1} / ${totalPhotos}`;
+                prevBtn.disabled = currentIndex === 0;
+                nextBtn.disabled = currentIndex === totalPhotos - 1;
+
+                dots.forEach((dot, idx) => {
+                    dot.classList.toggle('active', idx === currentIndex);
+                    if (idx === currentIndex) {
+                        dot.setAttribute('aria-current', 'true');
+                    } else {
+                        dot.removeAttribute('aria-current');
+                    }
+                });
+            }
+
+            function goToSlide(index) {
+                const target = Math.max(0, Math.min(totalPhotos - 1, index));
+                isProgrammaticScroll = true;
+                if (programmaticTimer) clearTimeout(programmaticTimer);
+                track.scrollTo({
+                    left: target * track.clientWidth,
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                });
+                updateUI(target);
+                programmaticTimer = setTimeout(() => {
+                    isProgrammaticScroll = false;
+                }, prefersReducedMotion ? 50 : 500);
+            }
+
+            prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+            nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+            let scrollTimer = null;
+            track.addEventListener('scroll', () => {
+                if (isProgrammaticScroll) return;
+                if (scrollTimer) {
+                    clearTimeout(scrollTimer);
+                }
+                scrollTimer = setTimeout(() => {
+                    if (track.clientWidth > 0) {
+                        const idx = Math.round(track.scrollLeft / track.clientWidth);
+                        updateUI(idx);
+                    }
+                }, 60);
+            }, { passive: true });
+
+            window.addEventListener('resize', () => {
+                track.scrollLeft = currentIndex * track.clientWidth;
+            });
+
+            track.addEventListener('keydown', (event) => {
+                if (event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    goToSlide(currentIndex - 1);
+                } else if (event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    goToSlide(currentIndex + 1);
+                }
+            });
+
+            // Permitir arrastrar con el mouse en computador
+            let isDragging = false;
+            let startX = 0;
+            let startScrollLeft = 0;
+
+            track.addEventListener('pointerdown', (event) => {
+                if (event.pointerType !== 'mouse' || event.button !== 0) return;
+                isDragging = true;
+                startX = event.clientX;
+                startScrollLeft = track.scrollLeft;
+                track.style.scrollSnapType = 'none';
+                track.style.scrollBehavior = 'auto';
+                track.setPointerCapture(event.pointerId);
+            });
+
+            track.addEventListener('pointermove', (event) => {
+                if (!isDragging) return;
+                const delta = event.clientX - startX;
+                track.scrollLeft = startScrollLeft - delta;
+            });
+
+            function endDrag(event) {
+                if (!isDragging) return;
+                isDragging = false;
+                if (event.pointerId !== undefined && track.hasPointerCapture(event.pointerId)) {
+                    track.releasePointerCapture(event.pointerId);
+                }
+                const delta = event.clientX - startX;
+                let target = currentIndex;
+                if (Math.abs(delta) > 50) {
+                    target = delta < 0 ? currentIndex + 1 : currentIndex - 1;
+                } else if (track.clientWidth > 0) {
+                    target = Math.round(track.scrollLeft / track.clientWidth);
+                }
+                track.style.scrollSnapType = '';
+                track.style.scrollBehavior = '';
+                goToSlide(target);
+            }
+
+            track.addEventListener('pointerup', endDrag);
+            track.addEventListener('pointercancel', endDrag);
+
+            // Mostrar u ocultar el mensaje secreto
+            revealBtn.addEventListener('click', () => {
+                const isOpen = messageWrapper.classList.toggle('open');
+                revealBtn.setAttribute('aria-expanded', String(isOpen));
+                messageWrapper.setAttribute('aria-hidden', String(!isOpen));
+                revealBtn.textContent = isOpen ? 'Cerrar mensaje 💌' : 'Toca aquí 💌';
+            });
+
+            updateUI(0);
+        })();
+    </script>
+</body>
+
+</html>
